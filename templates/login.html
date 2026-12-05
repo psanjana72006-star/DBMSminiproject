@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin sign in · ExamSeat{% endblock %}
+{% block login_content %}
+<main class="login-layout">
+  <section class="login-story">
+    <a class="brand login-brand" href="{{ url_for('auth.login') }}"><span class="brand-mark">E</span><span class="brand-name">ExamSeat<span class="brand-dot">.</span><small>ADMIN CONSOLE</small></span></a>
+    <div class="story-copy"><span class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> EXAM MANAGEMENT, SIMPLIFIED</span><h1>Every seat.<br><span>In its right place.</span></h1><p>Plan examinations, manage registrations and create clear seating plans — all from one calm, connected workspace.</p></div>
+    <div class="story-footer"><span>SEAT PLANNING</span><span>·</span><span>STUDENT RECORDS</span><span>·</span><span>EXAM REPORTING</span></div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card">
+      <div class="login-icon">↗</div><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your account</h2><p class="login-description">Enter your administrator credentials to continue.</p>
+      <form method="post" class="form-stack">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label for="username">Username</label><div class="input-wrap"><span class="input-icon">♙</span><input id="username" name="username" autocomplete="username" required autofocus placeholder="Your admin username"></div>
+        <label for="password">Password</label><div class="input-wrap"><span class="input-icon">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password"><button class="password-toggle" type="button" aria-label="Show password">Show</button></div>
+        <button class="button button-primary button-wide login-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <div class="login-security"><span>♧</span> Your session is protected with secure authentication.</div>
+    </div>
+    <footer class="login-copyright">© {{ now_year }} ExamSeat Administration <span>•</span> Built for better exam days</footer>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ExamSeat{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><span class="eyebrow"><span class="eyebrow-line"></span> OVERVIEW</span><h1>Good to see you, {{ session.get('admin_username') }} <span class="wave">✦</span></h1><p>Here’s what’s happening across your exam operations.</p></div>
+  <a class="button button-primary" href="{{ url_for('allocations.allocate') }}">▦ <span>Allocate seats</span><b>→</b></a>
+</section>
+<section class="stats-grid" aria-label="System statistics">
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-blue">♙</span><span class="stat-tag">RECORDS</span></div><div class="stat-value">{{ stats.students }}</div><div class="stat-label">Total students</div><div class="stat-note">Registered student profiles</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-violet">▤</span><span class="stat-tag">SCHEDULE</span></div><div class="stat-value">{{ stats.exams }}</div><div class="stat-label">Total exams</div><div class="stat-note">Exams in the system</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-teal">⌂</span><span class="stat-tag">VENUES</span></div><div class="stat-value">{{ stats.rooms }}</div><div class="stat-label">Total rooms</div><div class="stat-note">Available examination rooms</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-amber">☷</span><span class="stat-tag">ENROLMENT</span></div><div class="stat-value">{{ stats.registrations }}</div><div class="stat-label">Registrations</div><div class="stat-note">Student–exam registrations</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-violet">▦</span><span class="stat-tag">SEATING</span></div><div class="stat-value">{{ stats.allocations }}</div><div class="stat-label">Allocated seats</div><div class="stat-note">Saved student seat assignments</div></article>
+</section>
+<section class="content-grid dashboard-grid">
+  <article class="panel upcoming-panel"><div class="panel-heading"><div><span class="eyebrow">ON THE CALENDAR</span><h2>Upcoming exams</h2></div><a class="text-link" href="{{ url_for('exams.index') }}">All exams <span>→</span></a></div>
+    {% if upcoming_exams %}<div class="upcoming-list">{% for exam in upcoming_exams %}<div class="upcoming-item"><div class="date-tile"><strong>{{ exam.exam_date.strftime('%d') }}</strong><span>{{ exam.exam_date.strftime('%b') }}</span></div><div class="upcoming-copy"><strong>{{ exam.subject_name }}</strong><span>{{ exam.subject_code }} · {{ exam.exam_time.strftime('%I:%M %p') }}</span></div><span class="upcoming-dot"></span></div>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">▤</span><strong>No upcoming exams</strong><span>Once exams are scheduled, they’ll appear here.</span></div>{% endif %}
+  </article>
+  <article class="panel attention-panel"><div class="panel-heading"><div><span class="eyebrow">QUICK INSIGHT</span><h2>Allocation status</h2></div><span class="status-pulse"></span></div><div class="attention-count">{{ stats.unallocated }}</div><p class="attention-label">registrations waiting for a seat</p><div class="progress-track"><span style="width: {{ ((stats.allocations / stats.registrations * 100) if stats.registrations else 0)|round|int }}%"></span></div><div class="progress-labels"><span>{{ stats.allocations }} allocated</span><span>{{ stats.registrations }} total</span></div><a class="button button-secondary button-wide" href="{{ url_for('allocations.allocate') }}">Review allocations <span>→</span></a></article>
+</section>
+<section class="quick-actions"><div><span class="eyebrow">GET STARTED</span><h2>Quick actions</h2></div><div class="action-cards"><a class="action-card" href="{{ url_for('students.index') }}"><span class="action-icon icon-blue">＋</span><span><strong>Add a student</strong><small>Create a student record</small></span><b>→</b></a><a class="action-card" href="{{ url_for('registrations.index') }}"><span class="action-icon icon-violet">↗</span><span><strong>Register for an exam</strong><small>Connect a student and exam</small></span><b>→</b></a><a class="action-card" href="{{ url_for('allocations.reports') }}"><span class="action-icon icon-teal">▧</span><span><strong>View seat reports</strong><small>Find and print allocations</small></span><b>→</b></a></div></section>
+{% endblock %}
